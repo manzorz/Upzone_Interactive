@@ -95,7 +95,8 @@ server <- function(input, output, session) {
       df <- df[df$hb1110_tier %in% input$hb1110_tier, ]
     }
     if (isTRUE(input$exclude_hazards) && "is_excluded_hazard" %in% names(df)) {
-      df <- df[!isTRUE(df$is_excluded_hazard) & !(df$is_excluded_hazard %in% TRUE), ]
+      excl <- suppressWarnings(as.logical(df$is_excluded_hazard))
+      df <- df[is.na(excl) | !excl, ]
     }
     if (isTRUE(input$tod_only) && "near_tod_buffer" %in% names(df)) {
       df <- df[df$near_tod_buffer %in% TRUE, ]

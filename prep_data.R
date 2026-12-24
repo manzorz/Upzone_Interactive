@@ -75,8 +75,8 @@ sf_simp <- st_transform(sf_simp, 4326)
 dt <- as.data.table(st_drop_geometry(sf_simp))
 county_summary <- dt[, .(
   parcels            = .N,
-  excluded_parcels   = sum(is_excluded_hazard %chin% TRUE | isTRUE(is_excluded_hazard), na.rm = TRUE),
-  tod_parcels        = sum(near_tod_buffer %chin% TRUE | isTRUE(near_tod_buffer), na.rm = TRUE),
+  excluded_parcels   = sum(as.logical(is_excluded_hazard), na.rm = TRUE),
+  tod_parcels        = sum(as.logical(near_tod_buffer), na.rm = TRUE),
   net_tod_add        = sum(as.numeric(net_tod_add), na.rm = TRUE),
   net_1110_add       = sum(as.numeric(net_1110_add), na.rm = TRUE),
   net_1337_add       = sum(as.numeric(net_1337_add), na.rm = TRUE),
