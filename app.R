@@ -135,7 +135,10 @@ server <- function(input, output, session) {
   
   output$map <- renderLeaflet({
     leaflet() |>
-      addProviderTiles(providers$CartoDB.Positron) |>
+      addTiles(
+        urlTemplate = "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        attribution = "&copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors"
+      ) |>
       setView(lng = -122.3321, lat = 47.6062, zoom = 10)
   })
   
