@@ -6,6 +6,14 @@ library(sf)
 library(data.table)
 library(rmapshaper)
 
+setwd("C:/Users/gmann/Repos/Upzone_Interactive")
+
+rsconnect::writeManifest(
+  appDir         = ".",
+  appPrimaryDoc  = "app.R",
+  appFiles       = c("app.R", "data/wa_capacity_app.rds")
+)
+
 input_rds  <- "C:/Users/gmann/Downloads/WA_GIS/Parcels_Fully_Masked.rds"
 output_rds <- "data/wa_capacity_app.rds"
 
