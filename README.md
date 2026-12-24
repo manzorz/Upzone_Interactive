@@ -14,6 +14,9 @@ after wetlands, parks, and FEMA flood-zone masking.
 
 ## Deploying to Posit Connect Cloud
 1. Push this repository to GitHub (public repo for free-tier Connect Cloud).
-2. In RStudio, generate a reproducible lockfile or manifest:
-  ```r
-rsconnect::writeManifest(appDir = ".", appPrimaryDoc = "app.R")
+2. In RStudio, generate a reproducible manifest:
+   ```r
+   rsconnect::writeManifest(appDir = ".", appPrimaryDoc = "app.R")
+   ```
+3. Commit `manifest.json` (and `data/wa_capacity_app.rds` if under bundle limits).
+4. Connect the GitHub repo in Posit Connect Cloud and publish `app.R`.
