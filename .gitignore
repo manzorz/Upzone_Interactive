@@ -1,0 +1,13 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+*.log
+*.zip
+*.gpkg
+*.shp
+*.dbf
+*.shx
+*.prj
+*.gdb/
+  rsconnect/
